@@ -32,7 +32,7 @@
                             <div class="actions">
                                 <a class="btn btn-outline btn-small" href="<?= $link->url('biome.edit', ['id' => $biome->id]) ?>">Edit</a>
                                 <?php if ($monsterCount === 0) { ?>
-                                    <form method="post" action="<?= $link->url('biome.delete') ?>">
+                                    <form method="post" action="<?= $link->url('biome.delete') ?>" data-confirm="Delete this biome?">
                                         <input type="hidden" name="id" value="<?= (int)$biome->id ?>">
                                         <button class="btn btn-danger btn-small" type="submit">Delete</button>
                                     </form>
@@ -45,3 +45,5 @@
         </table>
     <?php } ?>
 </section>
+
+<script src="<?= $link->asset('js/terra-nova.js') ?>" defer></script>

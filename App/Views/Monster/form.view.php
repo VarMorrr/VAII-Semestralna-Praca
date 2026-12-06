@@ -18,7 +18,8 @@ $action = $monster->id === null
 <form class="entity-form" method="post" action="<?= $action ?>">
     <div class="field">
         <label for="name">Name</label>
-        <input id="name" name="name" type="text" maxlength="100" required value="<?= e($monster->name ?? '') ?>">
+        <input id="name" name="name" type="text" maxlength="100" required data-counter="name-counter" value="<?= e($monster->name ?? '') ?>">
+        <small id="name-counter" class="field-hint"></small>
     </div>
     <div class="field">
         <label for="biomeId">Biome</label>
@@ -31,6 +32,7 @@ $action = $monster->id === null
     <div class="field">
         <label for="danger">Danger (1-10)</label>
         <input id="danger" name="danger" type="number" min="1" max="10" required value="<?= e((string)($monster->danger ?? '')) ?>">
+        <small id="danger-hint" class="field-hint"></small>
     </div>
     <div class="field">
         <label for="hp">HP</label>
@@ -41,3 +43,5 @@ $action = $monster->id === null
         <a class="btn btn-outline" href="<?= $link->url('monster.index') ?>">Cancel</a>
     </div>
 </form>
+
+<script src="<?= $link->asset('js/terra-nova.js') ?>" defer></script>

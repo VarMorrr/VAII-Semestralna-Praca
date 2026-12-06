@@ -17,7 +17,8 @@ $action = $biome->id === null
 <form class="entity-form" method="post" action="<?= $action ?>">
     <div class="field">
         <label for="name">Name</label>
-        <input id="name" name="name" type="text" maxlength="100" required value="<?= e($biome->name ?? '') ?>">
+        <input id="name" name="name" type="text" maxlength="100" required data-counter="name-counter" value="<?= e($biome->name ?? '') ?>">
+        <small id="name-counter" class="field-hint"></small>
     </div>
     <div class="field">
         <label for="climate">Climate</label>
@@ -25,10 +26,13 @@ $action = $biome->id === null
     </div>
     <div class="field">
         <label for="description">Description</label>
-        <textarea id="description" name="description" rows="4" required><?= e($biome->description ?? '') ?></textarea>
+        <textarea id="description" name="description" rows="4" maxlength="500" required data-counter="description-counter"><?= e($biome->description ?? '') ?></textarea>
+        <small id="description-counter" class="field-hint"></small>
     </div>
     <div class="form-actions">
         <button class="btn" type="submit">Save</button>
         <a class="btn btn-outline" href="<?= $link->url('biome.index') ?>">Cancel</a>
     </div>
 </form>
+
+<script src="<?= $link->asset('js/terra-nova.js') ?>" defer></script>

@@ -230,3 +230,30 @@ tbody tr:hover { background: #f4f8f6; }
     font: inherit;
     resize: vertical;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+}
+
+th[data-sort]:hover {
+    color: var(--primary);
+}
+
+th[aria-sort="ascending"]::after {
+    content: " \25B2";
+}
+
+th[aria-sort="descending"]::after {
+    content: " \25BC";
+}
+
+.field-hint {
+    min-height: 1.2em;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
