@@ -257,3 +257,31 @@ th[aria-sort="descending"]::after {
     font-size: 0.85rem;
     color: var(--muted);
 }
+
+.form-error {
+    margin: 0;
+    padding: 10px 14px 10px 28px;
+    border: 1px solid var(--danger);
+    border-radius: 6px;
+    background: #fbeeea;
+    color: var(--danger);
+    font-size: 0.9rem;
+}
+
+p.form-error {
+    padding-left: 14px;
+}
+
+.form-error {
+    margin: 0;
+    padding: 10px 14px 10px 28px;
+    border: 1px solid var(--danger);
+    border-radius: 6px;
+    background: #fbeeea;
+    color: var(--danger);
+    font-size: 0.9rem;
+}
+
+p.form-error {
+    padding-left: 14px;
+}

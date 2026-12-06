@@ -107,3 +107,29 @@ Aplikácia je určená hlavne majstrom hry (game masterom) a tvorcom fantasy pr�
 - Obrázok mapy sveta a drag & drop nahrávanie.
 - Export sveta do PDF.
 - Stránkovanie, tmavý režim.
+
+# Autentifikácia a autorizácia
+
+Aplikácia používa vlastný autentifikátor (`App/Auth/DbAuthenticator.php`) nad frameworkom Vaííčko. Používatelia sú uložení v tabuľke `users`, heslá sú uložené ako hash (`password_hash`, bcrypt). Nový používateľ sa môže zaregistrovať cez formulár Sign up a dostane rolu `user`.
+
+## Testovacie účty
+
+| Používateľské meno | Heslo | Rola |
+|---|---|---|
+| `admin` | `Admin123!` | admin |
+| `user` | `User123!` | user |
+
+## Oprávnenia
+
+| Akcia | Návštevník | user | admin |
+|---|---|---|---|
+| Zobrazenie zoznamu príšer a biómov | áno | áno | áno |
+| Pridanie a úprava príšery / biómu | nie (presmerovanie na prihlásenie) | áno | áno |
+| Zmazanie príšery / biómu | nie | nie (403) | áno |
+| Zoznam používateľov (`?c=admin`) | nie | nie (403) | áno |
+
+Oprávnenia sa kontrolujú na serveri v metóde `authorize()` jednotlivých kontrolérov, takže platia aj pri priamom zadaní URL adresy.
+
+## Databáza
+
+Dump databázy vrátane testovacích účtov je v `docker/sql/dump.sql` (importuje sa automaticky pri prvom spustení databázy v Dockeri).

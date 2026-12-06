@@ -2,12 +2,18 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Monster[] $monsters */
+/** @var \Framework\Auth\AppUser $user */
+
+$canEdit = $user->isLoggedIn();
+$canDelete = $canEdit && $user->isAdmin();
 ?>
 <p class="breadcrumb"><a href="<?= $link->url('monster.index') ?>">My worlds</a> / Elmoria</p>
 
 <div class="page-head">
     <h1>Elmoria &middot; monsters</h1>
-    <a class="btn" href="<?= $link->url('monster.add') ?>">+ Add monster</a>
+    <?php if ($canEdit) { ?>
+        <a class="btn" href="<?= $link->url('monster.add') ?>">+ Add monster</a>
+    <?php } ?>
 </div>
 
 <div class="toolbar">
@@ -52,7 +58,7 @@
     <?php } else { ?>
         <table id="monster-table">
             <thead>
-                <tr><th data-sort="name">Name</th><th data-sort="biome">Biome</th><th data-sort="danger">Danger</th><th data-sort="hp">HP</th><th>Actions</th></tr>
+                <tr><th data-sort="name">Name</th><th data-sort="biome">Biome</th><th data-sort="danger">Danger</th><th data-sort="hp">HP</th><?php if ($canEdit) { ?><th>Actions</th><?php } ?></tr>
             </thead>
             <tbody>
                 <?php foreach ($monsters as $monster) { ?>
@@ -64,15 +70,19 @@
                         <td data-label="Biome"><?= e($biomeName) ?></td>
                         <td data-label="Danger" class="<?= $dangerClass ?>"><?= (int)$monster->danger ?> / 10</td>
                         <td data-label="HP"><?= (int)$monster->hp ?></td>
+                        <?php if ($canEdit) { ?>
                         <td data-label="Actions">
                             <div class="actions">
                                 <a class="btn btn-outline btn-small" href="<?= $link->url('monster.edit', ['id' => $monster->id]) ?>">Edit</a>
-                                <form method="post" action="<?= $link->url('monster.delete') ?>" data-confirm="Delete this monster?">
-                                    <input type="hidden" name="id" value="<?= (int)$monster->id ?>">
-                                    <button class="btn btn-danger btn-small" type="submit">Delete</button>
-                                </form>
+                                <?php if ($canDelete) { ?>
+                                    <form method="post" action="<?= $link->url('monster.delete') ?>" data-confirm="Delete this monster?">
+                                        <input type="hidden" name="id" value="<?= (int)$monster->id ?>">
+                                        <button class="btn btn-danger btn-small" type="submit">Delete</button>
+                                    </form>
+                                <?php } ?>
                             </div>
                         </td>
+                        <?php } ?>
                     </tr>
                 <?php } ?>
             </tbody>

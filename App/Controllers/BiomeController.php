@@ -10,6 +10,16 @@ use Framework\Http\Responses\Response;
 
 class BiomeController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        return match ($action) {
+            'add', 'edit' => $this->user->isLoggedIn(),
+            'delete' => $this->user->isLoggedIn() && $this->user->isAdmin(),
+            'index' => true,
+            default => false,
+        };
+    }
+
     public function index(Request $request): Response
     {
         return $this->html(['biomes' => Biome::getAll(orderBy: 'id')]);

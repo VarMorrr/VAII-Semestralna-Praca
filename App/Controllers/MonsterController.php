@@ -11,6 +11,16 @@ use Framework\Http\Responses\Response;
 
 class MonsterController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        return match ($action) {
+            'add', 'edit' => $this->user->isLoggedIn(),
+            'delete' => $this->user->isLoggedIn() && $this->user->isAdmin(),
+            'index' => true,
+            default => false,
+        };
+    }
+
     public function index(Request $request): Response
     {
         return $this->html(['monsters' => Monster::getAll(orderBy: 'id')]);
